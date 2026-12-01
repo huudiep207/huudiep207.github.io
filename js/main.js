@@ -372,7 +372,7 @@ updateStatus();
 })();
 
 
-// Rounded, luminous faces share the site's animated accent hue.
+// Sharp, luminous faces share the site's animated accent hue.
 document.querySelectorAll('.hero-visual .cube, .welcome-cube').forEach((cube,index)=>{
  const id='crystal-'+index;
  cube.innerHTML=`<svg class="crystal-cube" viewBox="0 0 210 240" aria-hidden="true">
@@ -382,11 +382,11 @@ document.querySelectorAll('.hero-visual .cube, .welcome-cube').forEach((cube,ind
  <linearGradient id="${id}-right" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#426aff"/><stop offset=".5" stop-color="#3720e6"/><stop offset="1" stop-color="#9367ff"/></linearGradient>
  <radialGradient id="${id}-shine"><stop stop-color="#d8faff" stop-opacity=".6"/><stop offset="1" stop-color="#c3eaff" stop-opacity="0"/></radialGradient>
  </defs>
- <path d="M105 120 L8 65 Q4 63 4 70 L4 174 Q4 181 10 185 L97 235 Q105 239 105 230 Z" fill="url(#${id}-left)" stroke="#99d5ff" stroke-width="1.1"/>
- <path d="M105 120 L202 65 Q206 63 206 70 L206 174 Q206 181 200 185 L113 235 Q105 239 105 230 Z" fill="url(#${id}-right)" stroke="#9b8eff" stroke-width="1.1"/>
- <path d="M12 56 L97 7 Q105 2 113 7 L198 56 Q207 62 198 68 L113 117 Q105 122 97 117 L12 68 Q3 62 12 56 Z" fill="url(#${id}-top)" stroke="#b7e9ff" stroke-width="1.4"/>
+ <path d="M4 62 L105 120 L105 237 L4 179 Z" fill="url(#${id}-left)" stroke="#99d5ff" stroke-width="1.1"/>
+ <path d="M105 120 L206 62 L206 179 L105 237 Z" fill="url(#${id}-right)" stroke="#9b8eff" stroke-width="1.1"/>
+ <path d="M4 62 L105 4 L206 62 L105 120 Z" fill="url(#${id}-top)" stroke="#b7e9ff" stroke-width="1.4"/>
  <ellipse cx="65" cy="66" rx="65" ry="38" fill="url(#${id}-shine)"/>
- <path d="M7 72 L7 174 Q7 180 13 183 M105 124 L105 229" fill="none" stroke="#b8efff" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/>
+ <path d="M4 62 L4 179 M105 120 L105 237" fill="none" stroke="#b8efff" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/>
  <text x="54" y="151" text-anchor="middle" dominant-baseline="central" transform="translate(54 151) skewY(29.7) translate(-54 -151)" fill="white" font-family="Segoe UI,Arial,sans-serif" font-size="68" font-weight="650">D</text>
  </svg>`;
 });
