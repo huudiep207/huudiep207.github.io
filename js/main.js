@@ -305,3 +305,40 @@ updateStatus();
  reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
  resize();
 })();
+
+// First-visit language choice. Native modal supplies focus containment and inert background.
+(() => {
+  let completed = false;
+  try { completed = localStorage.getItem('portfolio-language-confirmed') === 'true'; } catch {}
+  if (completed) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'welcome-dialog';
+  dialog.setAttribute('aria-labelledby', 'welcome-title');
+  dialog.setAttribute('aria-describedby', 'welcome-description');
+  dialog.innerHTML = `<div class="welcome-panel">
+    <div class="welcome-emblem" aria-hidden="true"><div class="welcome-orbit"><i>✦</i><i>✦</i></div><div class="welcome-cube"><div class="cube-top"></div><div class="cube-left"></div><div class="cube-right"></div><div class="cube-center">D</div></div></div>
+    <h2 id="welcome-title">Welcome / <span lang="vi">Xin chào</span></h2>
+    <p id="welcome-description">Choose your language / <span lang="vi">Chọn ngôn ngữ</span></p>
+    <form method="dialog"><fieldset class="welcome-languages"><legend class="sr-only">Language / Ngôn ngữ</legend>
+      <label><input type="radio" name="welcome-language" value="en" checked><span lang="en">English</span></label>
+      <label><input type="radio" name="welcome-language" value="vi"><span lang="vi">Tiếng Việt</span></label>
+    </fieldset><button class="welcome-continue" type="submit">Continue / <span lang="vi">Tiếp tục</span></button></form>
+    <p class="welcome-note">You can change this later / <span lang="vi">Có thể đổi sau</span></p>
+  </div>`;
+  document.body.append(dialog);
+  const previousOverflow = document.body.style.overflow;
+  function finish() {
+    const choice=dialog.querySelector('input:checked').value;
+    setLanguage(choice);
+    try { localStorage.setItem('portfolio-language-confirmed','true'); } catch {}
+    document.body.style.overflow=previousOverflow;
+    dialog.close();
+    document.querySelector(`[data-lang="${choice}"]`).focus({preventScroll:true});
+    dialog.remove();
+  }
+  dialog.querySelector('form').addEventListener('submit',event=>{event.preventDefault();finish();});
+  dialog.addEventListener('cancel',event=>{event.preventDefault();finish();});
+  document.body.style.overflow='hidden';
+  dialog.showModal();
+})();
+

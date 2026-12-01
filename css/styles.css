@@ -85,3 +85,38 @@
 
 /* Center the D on the left face: face centroid is (25%, 62.5%). */
 .cube-center{left:25%;top:62.5%;width:72px;height:90px;display:flex;align-items:center;justify-content:center;line-height:1;transform:translate(-50%,-50%) skewY(29.7449deg)}
+
+/* Shared luminous blue/violet cube and frosted glass treatment. */
+.hero-visual{filter:none;background:radial-gradient(ellipse at 50% 55%,#4533ff25,transparent 68%),linear-gradient(135deg,#27395742,#28204c30);border-color:#718bba55;box-shadow:inset 0 1px 0 #d9e7ff18,0 18px 60px #0002;backdrop-filter:blur(18px)}
+.cube-top{background:linear-gradient(135deg,#70e0ff 5%,#259dff 48%,#826aff 100%)}
+.cube-left{background:linear-gradient(145deg,#28bdff,#2665ff 65%,#5242ff)}
+.cube-right{background:linear-gradient(135deg,#3168ff,#3824f0 65%,#763bff)}
+.hero-visual .cube{filter:drop-shadow(0 0 16px #3f96ff77) drop-shadow(0 20px 30px #512fff55)}
+.cube-center{color:white;opacity:1;text-shadow:0 0 12px #c9efff55}
+.hero-visual .orbit path{stroke:#a4baff70}.hero-visual .orbit-front path{stroke:#bbcaffaa}
+.welcome-dialog{padding:80px 16px 16px;border:0;background:transparent;color:#f5f6ff;width:min(680px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;box-shadow:none}
+.welcome-dialog::backdrop{background:#070d24a8;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.welcome-panel{position:relative;padding:96px 48px 30px;text-align:center;border:1px solid #879dff80;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#526dff30,transparent 64%),linear-gradient(135deg,#253454b8,#22283bc9 60%,#3b2e6a9e);box-shadow:inset 0 1px 0 #ffffff20,inset 0 -1px 20px #8c6cff18,0 24px 90px #0006;backdrop-filter:blur(24px)}
+html .welcome-dialog [lang]{display:inline!important}
+.welcome-panel h2{font-size:clamp(1.5rem,4vw,2.35rem);letter-spacing:-.035em;margin-bottom:10px}
+.welcome-panel>p{color:#b8c6e5;font-size:1rem;margin:0}
+.welcome-emblem{position:absolute;top:-76px;left:50%;width:230px;height:150px;transform:translateX(-50%);pointer-events:none}
+.welcome-emblem:after{content:'';position:absolute;bottom:4px;left:60px;width:110px;height:18px;background:#4767ff;filter:blur(18px);opacity:.8}
+.welcome-cube{position:absolute;width:104px;height:120px;left:63px;top:5px;filter:drop-shadow(0 0 12px #42aaff88);animation:welcome-float 6s ease-in-out infinite;z-index:1}
+.welcome-cube .cube-center{font-size:2.15rem;width:36px;height:45px}
+.welcome-orbit{position:absolute;inset:40px 4px 30px;border:1px solid #bacbffb0;border-radius:50%;transform:rotate(-12deg);box-shadow:0 0 12px #758fff22}
+.welcome-orbit i{position:absolute;color:white;font-style:normal;font-size:23px;filter:drop-shadow(0 0 6px #a7caff);offset-path:ellipse(50% 50%);animation:welcome-orbit 7s linear infinite;offset-rotate:0deg}
+.welcome-orbit i+ i{animation-delay:-3.5s}
+.welcome-languages{display:grid;grid-template-columns:1fr 1fr;gap:16px;border:0;padding:0;margin:36px 0 27px;min-width:0}
+.welcome-languages label{position:relative;padding:16px 10px;cursor:pointer;font-size:1.1rem;font-weight:600;border:1px solid #a1aec269;border-radius:12px;background:#c9d8ff0b;color:#f2f5ff;transition:background .2s,box-shadow .2s}
+.welcome-languages label:has(input:checked){border-color:#699dff;background:linear-gradient(135deg,#214f9470,#193d7960);box-shadow:inset 0 0 15px #438aff30,0 0 16px #3d76ff25}
+.welcome-languages label:has(input:focus-visible){outline:3px solid #d4e9ff;outline-offset:4px}
+.welcome-languages input{position:absolute;opacity:0;width:1px;height:1px}
+.welcome-continue{width:100%;min-height:54px;border:1px solid #8aaaff;border-radius:12px;background:linear-gradient(115deg,#52c8ff,#3075ff 50%,#3d2bfa);box-shadow:inset 0 1px 3px #ffffff55,0 8px 28px #303dff35;color:white;font-size:1.1rem;font-weight:650}
+.welcome-continue:hover{filter:brightness(1.12)}
+.welcome-panel .welcome-note{font-size:.8rem;margin-top:25px;color:#b4c1dd}
+@keyframes welcome-float{50%{translate:0 -7px}}
+@keyframes welcome-orbit{to{offset-distance:100%}}
+@media(max-width:600px){.welcome-dialog{padding-inline:4px}.welcome-panel{padding:82px 20px 25px;border-radius:21px}.welcome-panel>p{font-size:.8rem}.welcome-languages{gap:12px;margin-top:26px}.welcome-languages label{font-size:.95rem;padding:14px 7px}.welcome-continue{font-size:1rem}.welcome-panel .welcome-note{font-size:.7rem}.welcome-emblem{scale:.85;transform-origin:0 50%}}
+@media(prefers-reduced-motion:reduce){.welcome-cube,.welcome-orbit i{animation:none}}
+
