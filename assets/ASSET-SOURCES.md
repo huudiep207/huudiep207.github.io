@@ -24,4 +24,4 @@ https://play-lh.googleusercontent.com/Y1njstrgXEu6HBTrHO8mHQEI5P3WIL7isY5lXi7NEC
 https://play-lh.googleusercontent.com/qTS8O-fOEPdxbt-7PDqa3f5SU4L2WZVxS9qreW6HrwSKsWK5N9tAXqv4UfgSSVUN0QuYr-7HopV2v_GOpG43lA=w526-h296
 https://play-lh.googleusercontent.com/WHMbvetDUzSb_aYp8BOrrtMFHXZ3-7rh9uD1IzMa-yrFtrc8mMydG5_VI8SlFW6rDq3RsqUkD0g2nggyqRqybA=w526-h296
 
-The hero graphic and favicon are original CSS/SVG. social-card.png is an original typography card. Public CVs were reconstructed from the supplied CV text, with phone, birth date and the unconfirmed chart claim removed.
+The hero graphic and favicon are original CSS/SVG. social-card.png is an original typography card.
