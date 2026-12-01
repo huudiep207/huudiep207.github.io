@@ -316,6 +316,7 @@ updateStatus();
   dialog.setAttribute('aria-labelledby', 'welcome-title');
   dialog.setAttribute('aria-describedby', 'welcome-description');
   dialog.innerHTML = `<div class="welcome-panel">
+    <svg class="welcome-progress" aria-hidden="true"><rect class="welcome-progress-track"/><rect class="welcome-progress-glow" pathLength="100"/></svg>
     <div class="welcome-emblem" aria-hidden="true"><div class="welcome-orbit"><i>✦</i><i>✦</i></div><div class="welcome-cube"><div class="cube-top"></div><div class="cube-left"></div><div class="cube-right"></div><div class="cube-center">D</div></div></div>
     <h2 id="welcome-title">Welcome / <span lang="vi">Xin chào</span></h2>
     <p id="welcome-description">Choose your language / <span lang="vi">Chọn ngôn ngữ</span></p>
@@ -323,11 +324,17 @@ updateStatus();
       <label><input type="radio" name="welcome-language" value="en" checked><span lang="en">English</span></label>
       <label><input type="radio" name="welcome-language" value="vi"><span lang="vi">Tiếng Việt</span></label>
     </fieldset><button class="welcome-continue" type="submit">Continue / <span lang="vi">Tiếp tục</span></button></form>
+    <p class="welcome-countdown"><span>Auto continue / Tự tiếp tục</span> <output>100%</output></p>
     <p class="welcome-note">You can change this later / <span lang="vi">Có thể đổi sau</span></p>
   </div>`;
   document.body.append(dialog);
   const previousOverflow = document.body.style.overflow;
+  let countdownFrame=0, countdownClosed=false, countdownObserver;
   function finish() {
+    if(countdownClosed)return;
+    countdownClosed=true;
+    cancelAnimationFrame(countdownFrame);
+    countdownObserver?.disconnect();
     const choice=dialog.querySelector('input:checked').value;
     setLanguage(choice);
     try { localStorage.setItem('portfolio-language-confirmed','true'); } catch {}
@@ -340,5 +347,27 @@ updateStatus();
   dialog.addEventListener('cancel',event=>{event.preventDefault();finish();});
   document.body.style.overflow='hidden';
   dialog.showModal();
+  const panel=dialog.querySelector('.welcome-panel');
+  const progress=dialog.querySelector('.welcome-progress-glow');
+  const percentage=dialog.querySelector('.welcome-countdown output');
+  function sizeProgress(){
+    const w=panel.clientWidth,h=panel.clientHeight;
+    dialog.querySelectorAll('.welcome-progress rect').forEach(rect=>{
+      rect.setAttribute('x','2');rect.setAttribute('y','2');
+      rect.setAttribute('width',String(w-4));rect.setAttribute('height',String(h-4));
+      rect.setAttribute('rx',getComputedStyle(panel).borderTopLeftRadius);
+    });
+  }
+  countdownObserver=new ResizeObserver(sizeProgress);countdownObserver.observe(panel);sizeProgress();
+  const started=performance.now();
+  function updateCountdown(now){
+    if(countdownClosed)return;
+    const remaining=Math.max(0,100*(1-(now-started)/5000));
+    progress.style.strokeDasharray=`${remaining} 100`;
+    percentage.value=`${Math.ceil(remaining)}%`;
+    if(remaining<=0){finish();return;}
+    countdownFrame=requestAnimationFrame(updateCountdown);
+  }
+  countdownFrame=requestAnimationFrame(updateCountdown);
 })();
 
