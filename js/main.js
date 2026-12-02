@@ -390,3 +390,17 @@ document.querySelectorAll('.hero-visual .cube, .welcome-cube').forEach((cube,ind
  <text x="54" y="151" text-anchor="middle" dominant-baseline="central" transform="translate(54 151) skewY(29.7) translate(-54 -151)" fill="white" font-family="Segoe UI,Arial,sans-serif" font-size="68" font-weight="650">D</text>
  </svg>`;
 });
+
+// CounterAPI.com: one view request per page load; previews never increment production.
+(() => {
+ const count=document.getElementById('visit-count');
+ const live=location.hostname==='huudiep207.github.io';
+ const url='https://counterapi.com/api/huudiep207.github.io/view/portfolio?unique=false&readOnly='+String(!live);
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),8000);
+ fetch(url,{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+  .then(response=>{if(!response.ok)throw Error('Counter unavailable');return response.json();})
+  .then(data=>{if(!Number.isSafeInteger(data.value)||data.value<0)throw Error('Invalid count');count.textContent=new Intl.NumberFormat('en-US').format(data.value);})
+  .catch(()=>{count.textContent='—';count.parentElement.title='Counter temporarily unavailable / Bộ đếm tạm thời không khả dụng';})
+  .finally(()=>clearTimeout(timeout));
+})();
