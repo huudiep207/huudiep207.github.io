@@ -395,7 +395,7 @@ document.querySelectorAll('.hero-visual .cube, .welcome-cube').forEach((cube,ind
 (() => {
  const count=document.getElementById('visit-count');
  const live=location.hostname==='huudiep207.github.io';
- const url='https://counterapi.com/api/huudiep207.github.io/view/portfolio?unique=false&readOnly='+String(!live);
+ const url='https://counterapi.com/api/huudiep207.github.io/view/portfolio'+(live?'':'?readOnly=true');
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),8000);
  fetch(url,{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
