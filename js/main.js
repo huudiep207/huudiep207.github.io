@@ -391,16 +391,32 @@ document.querySelectorAll('.hero-visual .cube, .welcome-cube').forEach((cube,ind
  </svg>`;
 });
 
-// CounterAPI.com: one view request per page load; previews never increment production.
+// Hits.sh image endpoint avoids cross-origin fetch restrictions.
+// A new counter starts on 2026-12-10; the old provider's total is unavailable.
 (() => {
- const count=document.getElementById('visit-count');
- const live=location.hostname==='huudiep207.github.io';
- const url='https://counterapi.com/api/huudiep207.github.io/view/portfolio'+(live?'':'?readOnly=true');
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),8000);
- fetch(url,{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
-  .then(response=>{if(!response.ok)throw Error('Counter unavailable');return response.json();})
-  .then(data=>{if(!Number.isSafeInteger(data.value)||data.value<0)throw Error('Invalid count');count.textContent=new Intl.NumberFormat('en-US').format(data.value);})
-  .catch(()=>{count.textContent='—';count.parentElement.title='Counter temporarily unavailable / Bộ đếm tạm thời không khả dụng';})
-  .finally(()=>clearTimeout(timeout));
+ const count = document.getElementById('visit-count');
+ if (!count) return;
+ const container = count.parentElement;
+ if (location.hostname !== 'huudiep207.github.io') {
+  count.textContent = 'Preview';
+  container.title = 'Preview — views are not counted / Bản xem thử không tính lượt xem';
+  return;
+ }
+ const badge = new Image();
+ badge.alt = 'Page views since 10 Dec 2026 / Lượt xem từ 10/12/2026';
+ badge.className = 'visit-counter-badge';
+ badge.referrerPolicy = 'no-referrer';
+ const unavailable = () => {
+  count.textContent = 'N/A';
+  container.title = 'View count temporarily unavailable / Tạm thời không tải được lượt xem';
+ };
+ const timeout = setTimeout(unavailable, 10000);
+ badge.onload = () => {
+  clearTimeout(timeout);
+  count.replaceChildren(badge);
+  container.title = badge.alt;
+ };
+ badge.onerror = () => { clearTimeout(timeout); unavailable(); };
+ // One request per page load; do not retry an incrementing endpoint.
+ badge.src = 'https://hits.sh/huudiep207.github.io/portfolio.svg?label=views&color=101c30&labelColor=101c30';
 })();
