@@ -417,6 +417,23 @@ document.querySelectorAll('.hero-visual .cube, .welcome-cube').forEach((cube,ind
   container.title = badge.alt;
  };
  badge.onerror = () => { clearTimeout(timeout); unavailable(); };
- // One request per page load; do not retry an incrementing endpoint.
- badge.src = 'https://hits.sh/huudiep207.github.io/portfolio.svg?label=%20&color=101c30&labelColor=101c30';
+ // Wait until the counter cache controls this page, including the first visit.
+ async function loadCounter() {
+  if (!('serviceWorker' in navigator)) throw Error('Counter cache unsupported');
+  await navigator.serviceWorker.register('/counter-sw.js', {scope:'/'});
+  await navigator.serviceWorker.ready;
+  if (!navigator.serviceWorker.controller) {
+   await new Promise(resolve => {
+    const controlled = () => {
+     if (!navigator.serviceWorker.controller) return;
+     navigator.serviceWorker.removeEventListener('controllerchange', controlled);
+     resolve();
+    };
+    navigator.serviceWorker.addEventListener('controllerchange', controlled);
+    controlled();
+   });
+  }
+  badge.src = 'https://hits.sh/huudiep207.github.io/portfolio.svg?label=%20&color=101c30&labelColor=101c30';
+ }
+ loadCounter().catch(() => { clearTimeout(timeout); unavailable(); });
 })();
