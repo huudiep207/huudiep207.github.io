@@ -418,5 +418,5 @@ document.querySelectorAll('.hero-visual .cube, .welcome-cube').forEach((cube,ind
  };
  badge.onerror = () => { clearTimeout(timeout); unavailable(); };
  // One request per page load; do not retry an incrementing endpoint.
- badge.src = 'https://hits.sh/huudiep207.github.io/portfolio.svg?label=views&color=101c30&labelColor=101c30';
+ badge.src = 'https://hits.sh/huudiep207.github.io/portfolio.svg?label=%20&color=101c30&labelColor=101c30';
 })();
