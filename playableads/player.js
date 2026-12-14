@@ -6,7 +6,7 @@
   const loading = document.getElementById('loading');
   const failure = document.getElementById('load-error');
   const tip = document.getElementById('rotate-tip');
-  const buildVersion = '20261214-cta-no-replay1';
+  const buildVersion = '20261214-fullscreen-card1';
   let playing = false;
   let tipTimer;
   let session = 0;
