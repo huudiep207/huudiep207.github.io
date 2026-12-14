@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121e32">
+<meta name="description" content="Chơi thử Save The Dog — demo Playable Ads với Cocos Creator 3.8.8. Vẽ để bảo vệ chó khỏi đàn ong.">
+<title>Save The Dog · Playable Ads | Huu Diep</title>
+<link rel="stylesheet" href="player.css">
+<script src="player.js" defer></script>
+</head>
+<body>
+<main class="landing" id="landing">
+<a class="back" href="../#projects">← Các dự án / Projects</a>
+<div class="intro">
+<p class="eyebrow">PLAYABLE ADS · COCOS CREATOR</p>
+<h1>Save <em>the Dog.</em></h1>
+<p class="description">Một nét vẽ. Một đàn ong.<br>Bạn bảo vệ được chú chó trong 7 giây?</p>
+<div class="cover"><img src="../assets/images/save-the-dog-demo.jpg" alt="Save The Dog: vẽ lá chắn để bảo vệ chó khỏi đàn ong" width="960" height="540"></div>
+<button class="play" id="play" type="button">Chơi toàn màn hình <span aria-hidden="true">↗</span></button>
+<p class="hint">Kéo ngón tay để vẽ lá chắn · 3 màn chơi · Hỗ trợ chuột và cảm ứng</p>
+<p class="hint english" lang="en">Draw a shield. Protect the dog. Tap to play in landscape.</p>
+</div>
+<footer>Nguyen Huu Diep <span>Playable prototype · Cocos Creator 3.8.8 / TypeScript</span></footer>
+</main>
+<section class="stage" id="stage" aria-label="Save The Dog game" hidden>
+<iframe id="game" title="Save The Dog playable game" allow="autoplay; fullscreen; screen-wake-lock" allowfullscreen></iframe>
+<div class="loading" id="loading" role="status"><span class="spinner"></span>Đang tải game…</div>
+<button class="exit" id="exit" type="button" aria-label="Thoát game">✕</button>
+<div class="rotate-tip" id="rotate-tip" role="status" hidden>Xoay điện thoại để chơi màn ngang thoải mái hơn ↻</div>
+</section>
+<noscript><p>Bật JavaScript để chơi demo. / JavaScript is required to play.</p></noscript>
+</body>
+</html>
