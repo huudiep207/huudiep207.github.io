@@ -9,3 +9,5 @@ The portfolio project card links here. Press **Chơi toàn màn hình** to load 
 To update the demo, build the Cocos source project for Web Mobile with debug/source maps disabled, orientation **Auto**, and the release start level set to 1. Replace the complete `game/` directory with the new build, including its hashed assets and import map. Update the thumbnail at `assets/images/save-the-dog-demo.jpg` if the gameplay changes. The original Cocos source project is maintained separately.
 
 This is a portfolio-hosted prototype, not an ad-network-certified package. MRAID/network-specific packaging is a separate integration step.
+
+The player detects failed or stalled startup and offers a retry. Bump the player asset query version and `buildVersion` in `player.js` when publishing a changed build. The previous release's hashed bootstrap files are retained so cached clients can finish loading during rollout.
