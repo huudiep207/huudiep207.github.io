@@ -6,7 +6,7 @@
   const loading = document.getElementById('loading');
   const failure = document.getElementById('load-error');
   const tip = document.getElementById('rotate-tip');
-  const buildVersion = '20261214-guide-ground1';
+  const buildVersion = '20261214-dog-block1';
   let playing = false;
   let tipTimer;
   let session = 0;
