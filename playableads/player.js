@@ -6,13 +6,14 @@
   const loading = document.getElementById('loading');
   const failure = document.getElementById('load-error');
   const tip = document.getElementById('rotate-tip');
-  const buildVersion = '20261214-fullscreen-card1';
+  const buildVersion = '20261217-webmobile1';
   let playing = false;
   let tipTimer;
   let session = 0;
   let loadAttempt = 0;
   let loadTimer;
   let readyTimer;
+  let engine;
   const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
   async function leaveFullscreen() {
     const leave = document.exitFullscreen || document.webkitExitFullscreen;
@@ -52,7 +53,7 @@
     readyTimer = setInterval(() => {
       if (!playing || attempt !== loadAttempt) return;
       try {
-        const scene = game.contentWindow?.cc?.director?.getScene();
+        const scene = engine?.director?.getScene();
         const round = scene?.getChildByName('Canvas')?.getChildByName('GameRoot')?.getComponent('GameRound');
         if (round?.enabled && round.bee) {
           clearLoadWatch();
@@ -114,7 +115,8 @@
       const doc = game.contentDocument;
       if (doc?.URL === 'about:blank') return;
       if (doc && !doc.getElementById('GameCanvas')) { showLoadError(); return; }
-      loading.hidden = true; // Keep the engine's own splash visible while it starts.
+      const system = game.contentWindow?.System;
+      if (system) system.import('cc').then(value => { engine = value; }).catch(() => {});
     } catch { /* Wait for the timeout on cross-origin browser error pages. */ }
   });
   game.addEventListener('error', showLoadError);
