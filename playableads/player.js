@@ -6,7 +6,7 @@
   const loading = document.getElementById('loading');
   const failure = document.getElementById('load-error');
   const tip = document.getElementById('rotate-tip');
-  const buildVersion = '20261217-guide-input';
+  const buildVersion = '20261217-level2-bee-timing';
   let playing = false;
   let tipTimer;
   let session = 0;
@@ -46,7 +46,7 @@
     const attempt = ++loadAttempt;
     failure.hidden = true;
     loading.hidden = false;
-    game.src = `game-20261217-guide-input/index.html?v=${buildVersion}`;
+    game.src = `game-20261217-level2-bee-timing/index.html?v=${buildVersion}`;
     loadTimer = setTimeout(() => {
       if (playing && attempt === loadAttempt) showLoadError();
     }, 30000);
